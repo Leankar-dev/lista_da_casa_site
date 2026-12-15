@@ -1,0 +1,30 @@
+---
+import '@fontsource/poppins/latin-600.css';
+import '@fontsource/poppins/latin-700.css';
+import poppinsBold from '@fontsource/poppins/files/poppins-latin-700-normal.woff2?url';
+import '@/styles/global.css';
+import { site } from '@/config/site';
+import { localeMeta, type Locale } from '@/i18n/config';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+}
+
+const { locale, title = site.name } = Astro.props;
+---
+
+<!doctype html>
+<html lang={localeMeta[locale].lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preload" as="font" type="font/woff2" href={poppinsBold} crossorigin />
+  </head>
+  <body>
+    <main id="content">
+      <slot />
+    </main>
+  </body>
+</html>
