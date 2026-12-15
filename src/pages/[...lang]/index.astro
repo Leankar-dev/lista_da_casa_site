@@ -1,7 +1,7 @@
 ---
 import { site } from '@/config/site';
-import { getLocalePaths } from '@/i18n/utils';
 import { localeMeta, type Locale } from '@/i18n/config';
+import { getLocalePaths } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 export const getStaticPaths = getLocalePaths;
@@ -10,6 +10,8 @@ const { locale } = Astro.props as { locale: Locale };
 ---
 
 <BaseLayout locale={locale}>
-  <h1 class="font-bold">{site.name}</h1>
-  <p>{localeMeta[locale].label}</p>
+  <div class="container-page py-16">
+    <h1 class="text-4xl font-bold">{site.name}</h1>
+    <p class="mt-2 text-text-soft">{localeMeta[locale].label}</p>
+  </div>
 </BaseLayout>

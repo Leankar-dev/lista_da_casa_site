@@ -1,1 +1,88 @@
 @import 'tailwindcss';
+
+@custom-variant js (&:where(.js, .js *));
+
+@theme inline {
+  --color-bg: var(--tok-bg);
+  --color-surface: var(--tok-surface);
+  --color-sunken: var(--tok-sunken);
+  --color-text: var(--tok-text);
+  --color-text-soft: var(--tok-text-soft);
+  --color-primary: var(--tok-primary);
+  --color-on-primary: var(--tok-on-primary);
+  --color-primary-hover: var(--tok-primary-hover);
+  --color-secondary: var(--tok-secondary);
+  --color-border: var(--tok-border);
+  --color-border-decor: var(--tok-border-decor);
+  --color-focus: var(--tok-focus);
+  --color-track: var(--tok-track);
+  --color-error: var(--tok-error);
+  --color-success: var(--tok-success);
+  --color-frame: var(--tok-frame);
+  --color-plate: var(--tok-plate);
+  --shadow-card: var(--tok-shadow);
+  --font-heading: 'Poppins', system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 70rem;
+  padding-inline: 1rem;
+
+  @media (min-width: 48rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border-decor);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0ms !important;
+      transition-duration: 0ms !important;
+    }
+  }
+}

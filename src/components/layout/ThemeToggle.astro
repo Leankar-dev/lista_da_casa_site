@@ -1,0 +1,59 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { themeChoices } from '@/lib/theme';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const icons = { auto: 'auto', light: 'sun', dark: 'moon' } as const;
+---
+
+<div
+  role="group"
+  aria-label={t.theme.label}
+  class="hidden js:inline-flex rounded-full border border-border bg-surface p-0.5"
+  data-theme-toggle
+>
+  {
+    themeChoices.map((choice) => (
+      <button
+        type="button"
+        data-theme-choice={choice}
+        aria-pressed="false"
+        aria-label={t.theme[choice]}
+        title={t.theme[choice]}
+        class="flex size-11 items-center justify-center rounded-full text-text hover:bg-sunken aria-pressed:bg-primary aria-pressed:text-on-primary"
+      >
+        <Icon name={icons[choice]} />
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  import { applyThemeChoice, readThemeChoice, type ThemeChoice } from '@/lib/theme';
+
+  const toggle = document.querySelector<HTMLElement>('[data-theme-toggle]');
+  const buttons = toggle ? [...toggle.querySelectorAll<HTMLButtonElement>('[data-theme-choice]')] : [];
+
+  const markPressed = (choice: ThemeChoice) => {
+    buttons.forEach((button) =>
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice)),
+    );
+  };
+
+  markPressed(readThemeChoice());
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const choice = button.dataset.themeChoice as ThemeChoice;
+      applyThemeChoice(choice);
+      markPressed(choice);
+    });
+  });
+</script>

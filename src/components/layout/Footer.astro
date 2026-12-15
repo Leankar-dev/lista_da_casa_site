@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import appLogo from '@/assets/brand/app-logo.png';
+import Icon from '@/components/ui/Icon.astro';
+import PlayStoreBadge from '@/components/ui/PlayStoreBadge.astro';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, localizedPath, mainSiteUrl, privacyHref, privacyLabel, type Page } from '@/i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+}
+
+const { locale, page } = Astro.props;
+const t = getDictionary(locale);
+const privacyIsExternal = !site.privacyApproved;
+
+const links = [
+  { label: t.nav.home, href: localizedPath(locale, 'home') },
+  { label: t.nav.features, href: localizedPath(locale, 'home', 'features') },
+  { label: t.nav.faq, href: localizedPath(locale, 'faq') },
+  { label: t.nav.support, href: localizedPath(locale, 'support') },
+];
+---
+
+<footer class="border-t border-border-decor bg-sunken">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="flex flex-col items-start gap-3">
+      <a href={localizedPath(locale, 'home')} class="flex min-h-11 items-center gap-2 rounded-md" aria-label={t.a11y.appHome}>
+        <Image src={appLogo} alt="" width={80} height={80} format="webp" class="size-10 rounded-sm" />
+        <span class="font-heading text-lg font-bold">{site.name}</span>
+      </a>
+      <a href={mainSiteUrl(locale)} class="inline-flex min-h-11 items-center text-text-soft underline underline-offset-4 hover:text-text">
+        {t.footer.byDeveloper}
+      </a>
+    </div>
+
+    <nav aria-label={t.a11y.footerNav}>
+      <ul class="flex flex-col">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={privacyHref(locale)}
+            target={privacyIsExternal ? '_blank' : undefined}
+            rel={privacyIsExternal ? 'noopener' : undefined}
+            hreflang={privacyIsExternal ? 'en' : undefined}
+            class="block py-2.5 leading-snug underline-offset-4 hover:underline"
+          >
+            {privacyLabel(locale)}
+            {privacyIsExternal && <Icon name="external" class="ml-1 inline size-4 align-[-2px]" />}
+            {privacyIsExternal && <span class="sr-only">({t.a11y.opensInNewTab})</span>}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div>
+      <p class="font-heading font-semibold">{t.language.label}</p>
+      <LanguageSwitcher locale={locale} page={page} variant="list" />
+    </div>
+
+    <div class="flex flex-col items-start gap-3">
+      <PlayStoreBadge locale={locale} height={48} />
+      <p>
+        <span class="text-text-soft">{t.footer.contact}: </span>
+        <a href={`mailto:${site.supportEmail}`} class="inline-flex min-h-11 items-center underline underline-offset-4">
+          {site.supportEmail}
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div class="border-t border-border-decor">
+    <div class="container-page flex flex-col gap-1 py-6 text-sm text-text-soft md:flex-row md:justify-between">
+      <p>{t.footer.trademark}</p>
+      <p>{t.footer.rights}</p>
+    </div>
+  </div>
+</footer>

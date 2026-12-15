@@ -1,6 +1,24 @@
+import { mainSitePaths, site } from '@/config/site';
 import { defaultLocale, locales, type Locale } from './config';
+import en from './en';
+import es from './es';
+import it from './it';
+import ptBr, { type Dictionary } from './pt-br';
+import ptPt from './pt-pt';
+
+const dictionaries: Record<Locale, Dictionary> = {
+  'pt-br': ptBr,
+  'pt-pt': ptPt,
+  en,
+  es,
+  it,
+};
 
 export type Page = 'home' | 'faq' | 'support' | 'privacy';
+
+export function getDictionary(locale: Locale): Dictionary {
+  return dictionaries[locale];
+}
 
 export function localizedPath(locale: Locale, page: Page, hash = ''): string {
   const prefix = locale === defaultLocale ? '' : `/${locale}`;
@@ -13,4 +31,17 @@ export function getLocalePaths() {
     params: { lang: locale === defaultLocale ? undefined : locale },
     props: { locale },
   }));
+}
+
+export function mainSiteUrl(locale: Locale): string {
+  return new URL(mainSitePaths[locale], site.developerUrl).href;
+}
+
+export function privacyHref(locale: Locale): string {
+  return site.privacyApproved ? localizedPath(locale, 'privacy') : site.currentPrivacyUrl;
+}
+
+export function privacyLabel(locale: Locale): string {
+  const { footer, common } = getDictionary(locale);
+  return locale === 'en' ? footer.privacy : `${footer.privacy} ${common.inEnglish}`;
 }

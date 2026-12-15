@@ -1,0 +1,45 @@
+---
+type IconName = 'menu' | 'close' | 'sun' | 'moon' | 'auto' | 'download' | 'external' | 'chevron';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = 'size-5' } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {name === 'menu' && <path d="M4 6h16M4 12h16M4 18h16" />}
+  {name === 'close' && <path d="M6 6l12 12M18 6L6 18" />}
+  {
+    name === 'sun' && (
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+      </>
+    )
+  }
+  {name === 'moon' && <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />}
+  {
+    name === 'auto' && (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+      </>
+    )
+  }
+  {name === 'download' && <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />}
+  {name === 'external' && <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />}
+  {name === 'chevron' && <path d="M6 9l6 6 6-6" />}
+</svg>
