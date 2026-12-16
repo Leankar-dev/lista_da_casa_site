@@ -39,7 +39,13 @@ const en: Dictionary = {
   meta: {
     homeTitle: 'Lista da Casa: grocery shopping list app for Android',
     homeDescription:
-      'Build your shopping list, check off what you bought, see how much you spent, and follow your history, charts and monthly totals. Free and no sign-up, for Android.',
+      'Build your shopping list, check off what you bought, see what you spent, and follow history, charts and monthly totals. Free, no sign-up, for Android.',
+    faqTitle: 'Frequently asked questions | Lista da Casa',
+    faqDescription:
+      'Answers about installation, lists, history, charts, stores, ads and privacy in the Lista da Casa app for Android.',
+    supportTitle: 'Support | Lista da Casa',
+    supportDescription:
+      'Need help with Lista da Casa? See what to include and how to contact support by email.',
   },
   hero: {
     title: 'Your grocery shopping, under control.',

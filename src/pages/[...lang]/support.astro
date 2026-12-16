@@ -13,7 +13,7 @@ const subject = `${site.name} — ${t.support.subject}`;
 const mailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent(subject)}`;
 ---
 
-<BaseLayout locale={locale} page="support" title={`${t.support.title} | ${site.name}`}>
+<BaseLayout locale={locale} page="support" title={t.meta.supportTitle} description={t.meta.supportDescription}>
   <div class="container-page section-spacing">
     <header class="max-w-[68ch]">
       <h1 class="text-display">{t.support.title}</h1>

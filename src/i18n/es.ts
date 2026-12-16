@@ -39,7 +39,13 @@ const es: Dictionary = {
   meta: {
     homeTitle: 'Lista da Casa: lista de la compra del súper para Android',
     homeDescription:
-      'Crea la lista de la compra, marca lo que compraste, mira cuánto gastaste y sigue el historial, los gráficos y los totales mensuales. Gratis y sin registro, para Android.',
+      'Crea la lista de la compra, marca lo que compraste, mira cuánto gastaste y consulta historial, gráficos y totales. Gratis y sin registro, para Android.',
+    faqTitle: 'Preguntas frecuentes | Lista da Casa',
+    faqDescription:
+      'Respuestas sobre instalación, listas, historial, gráficos, tiendas, anuncios y privacidad de la app Lista da Casa para Android.',
+    supportTitle: 'Soporte | Lista da Casa',
+    supportDescription:
+      '¿Necesitas ayuda con Lista da Casa? Mira qué indicar y cómo contactar con el soporte por correo.',
   },
   hero: {
     title: 'Tus compras del súper, bajo control.',

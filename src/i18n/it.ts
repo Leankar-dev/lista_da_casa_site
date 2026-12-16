@@ -39,7 +39,13 @@ const it: Dictionary = {
   meta: {
     homeTitle: 'Lista da Casa: lista della spesa per Android',
     homeDescription:
-      'Prepara la lista della spesa, segna cosa hai comprato, guarda quanto hai speso e consulta cronologia, grafici e totali mensili. Gratuita e senza registrazione, per Android.',
+      'Prepara la lista della spesa, segna cosa hai comprato, guarda quanto hai speso e consulta cronologia e grafici. Gratuita e senza registrazione, per Android.',
+    faqTitle: 'Domande frequenti | Lista da Casa',
+    faqDescription:
+      "Risposte su installazione, liste, cronologia, grafici, negozi, annunci e privacy dell'app Lista da Casa per Android.",
+    supportTitle: 'Assistenza | Lista da Casa',
+    supportDescription:
+      "Hai bisogno di aiuto con Lista da Casa? Scopri cosa indicare e come contattare l'assistenza via e-mail.",
   },
   hero: {
     title: 'La tua spesa sotto controllo.',

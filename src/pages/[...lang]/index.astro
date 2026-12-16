@@ -17,7 +17,7 @@ const { locale } = Astro.props as { locale: Locale };
 const t = getDictionary(locale);
 ---
 
-<BaseLayout locale={locale} title={t.meta.homeTitle}>
+<BaseLayout locale={locale} title={t.meta.homeTitle} description={t.meta.homeDescription}>
   <Hero locale={locale} />
   <InteractiveDemo locale={locale} />
   <FeatureShowcase locale={locale} />

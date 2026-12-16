@@ -38,6 +38,12 @@ const ptBr = {
     homeTitle: 'Lista da Casa: lista de compras de mercado para Android',
     homeDescription:
       'Monte a lista de compras, marque o que comprou, veja quanto gastou e acompanhe histórico, gráficos e totais mensais. Gratuito e sem cadastro, para Android.',
+    faqTitle: 'Perguntas frequentes | Lista da Casa',
+    faqDescription:
+      'Respostas sobre instalação, listas, histórico, gráficos, mercados, anúncios e privacidade do app Lista da Casa para Android.',
+    supportTitle: 'Suporte | Lista da Casa',
+    supportDescription:
+      'Precisa de ajuda com o Lista da Casa? Veja o que informar e como falar com o suporte por e-mail.',
   },
   hero: {
     title: 'Suas compras de mercado sob controle.',
