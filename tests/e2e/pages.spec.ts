@@ -199,6 +199,15 @@ test.describe('responsividade das páginas internas', () => {
       expect(await overflows(page), path).toBe(false);
     }
   });
+
+  test('com a fonte a 200% e uma fonte de sistema larga em 360 px não há rolagem horizontal', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    for (const path of ['/', '/faq/', '/support/', '/nao-existe/', '/it/faq/', '/pt-pt/faq/']) {
+      await page.goto(path);
+      await page.addStyleTag({ content: 'html{font-size:200%} body,summary,p,a,button,li{font-family:monospace!important}' });
+      expect(await overflows(page), path).toBe(false);
+    }
+  });
 });
 
 test.describe('acessibilidade das páginas internas', () => {
