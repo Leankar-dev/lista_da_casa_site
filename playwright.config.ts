@@ -5,6 +5,7 @@ const journey = /journey\.spec\.ts/;
 export default defineConfig({
   testDir: './tests/e2e',
   timeout: 60_000,
+  workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: 'http://localhost:4321' },
   webServer: {
