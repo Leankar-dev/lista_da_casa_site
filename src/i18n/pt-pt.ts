@@ -272,6 +272,27 @@ const ptPt: Dictionary = {
       },
     ],
   },
+  about: {
+    title: 'Sobre a app',
+    paragraphs: [
+      'As listas em papel perdem-se, o bloco de notas não foi feito para compras e algumas apps de supermercado são pesadas ou pedem uma conta. A Lista da Casa nasceu para ser simples: abrir a app, criar a lista e ir às compras.',
+      'As categorias são o centro da app. Cada item tem uma das 20 categorias, com ícone e cor, e é através delas que os gráficos mostram para onde vai o seu dinheiro.',
+      'A app foi feita com Flutter. As suas listas ficam numa base de dados SQLite no próprio dispositivo, acedida com Drift.',
+    ],
+    techLabel: 'Tecnologias',
+  },
+  requirements: {
+    title: 'Requisitos e compatibilidade',
+    rows: [
+      { label: 'Plataforma', value: 'Android' },
+      { label: 'Versão mínima', value: 'Android 7.0 ou superior' },
+      { label: 'Idiomas da app', value: 'Português (Brasil e Portugal), inglês e espanhol' },
+      { label: 'Preço', value: 'Gratuita, sem compras dentro da app' },
+      { label: 'Anúncios', value: 'Um banner e um anúncio de ecrã inteiro ao finalizar uma compra, só se aceitar na primeira abertura. Pode alterar a escolha em Definições.' },
+      { label: 'Internet', value: 'As funcionalidades principais não precisam de internet. Só os anúncios e a atualização da app usam a rede.' },
+      { label: 'Permissões', value: 'Internet, estado da rede e ID de publicidade. A app não pede acesso à localização, câmara, microfone, contactos nem armazenamento.' },
+    ],
+  },
   faqPreview: {
     title: 'Perguntas frequentes',
     seeAll: 'Ver todas as perguntas',
@@ -319,6 +340,10 @@ const ptPt: Dictionary = {
       compat: {
         question: 'Que dispositivos são compatíveis?',
         answer: 'A Lista da Casa é uma app para Android e funciona em dispositivos com Android 7.0 ou superior.',
+      },
+      internet: {
+        question: 'A app precisa de internet?',
+        answer: 'As funcionalidades principais não precisam de internet: criar a lista, marcar itens e consultar o histórico e os gráficos funcionam sem ligação, porque os dados ficam no dispositivo. A internet é usada pelos anúncios, se os aceitar, e pela atualização da app.',
       },
       version: {
         question: 'Como vejo a versão instalada?',
@@ -493,6 +518,8 @@ const ptPt: Dictionary = {
     badgeAlt: 'Obter no Google Play',
     trademark: 'Google Play e o logótipo do Google Play são marcas da Google LLC.',
     rights: '© 2026 Leankar.dev',
+    madeWith: 'Feito com {heart} e Flutter',
+    heartLabel: 'amor',
   },
 };
 

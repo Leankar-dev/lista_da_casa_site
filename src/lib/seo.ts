@@ -17,7 +17,7 @@ const organization = {
   url: site.developerUrl,
 };
 
-function mobileApplication(locale: Locale, origin: string | URL): JsonLd {
+function mobileApplication(locale: Locale, origin: string | URL, screenshots: string[]): JsonLd {
   const t = getDictionary(locale);
   return {
     '@type': 'MobileApplication',
@@ -29,6 +29,15 @@ function mobileApplication(locale: Locale, origin: string | URL): JsonLd {
     applicationCategory: 'ShoppingApplication',
     image: absolute(origin, '/icons/icon-512.png'),
     downloadUrl: site.playStoreUrl,
+    installUrl: site.playStoreUrl,
+    softwareRequirements: t.common.android,
+    featureList: t.features.items.map((item) => `${item.title}. ${item.text}`),
+    screenshot: screenshots.map((url, index) => ({
+      '@type': 'ImageObject',
+      contentUrl: url,
+      name: t.gallery.items[index].title,
+      caption: t.gallery.items[index].alt,
+    })),
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: currencies[locale].code },
     author: organization,
@@ -68,11 +77,16 @@ function faqPage(locale: Locale): JsonLd {
   };
 }
 
-export function structuredData(locale: Locale, page: Page, origin: string | URL): JsonLd | undefined {
+export function structuredData(
+  locale: Locale,
+  page: Page,
+  origin: string | URL,
+  screenshots: string[] = [],
+): JsonLd | undefined {
   if (page === 'home') {
     return {
       '@context': 'https://schema.org',
-      '@graph': [mobileApplication(locale, origin), videoObject(locale, origin)],
+      '@graph': [mobileApplication(locale, origin, screenshots), videoObject(locale, origin)],
     };
   }
   if (page === 'faq') return { '@context': 'https://schema.org', ...faqPage(locale) };

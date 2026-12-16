@@ -268,6 +268,27 @@ const en: Dictionary = {
       },
     ],
   },
+  about: {
+    title: 'About the app',
+    paragraphs: [
+      'Paper lists get lost, a notes app was not made for shopping, and some grocery apps are heavy or ask you to create an account. Lista da Casa was made to be simple: open the app, build your list and go shopping.',
+      'Categories are at the heart of the app. Every item has one of 20 categories, each with an icon and a color, and the charts use them to show where your money goes.',
+      'The app is built with Flutter. Your lists are stored in a SQLite database on the device itself, accessed with Drift.',
+    ],
+    techLabel: 'Technologies',
+  },
+  requirements: {
+    title: 'Requirements and compatibility',
+    rows: [
+      { label: 'Platform', value: 'Android' },
+      { label: 'Minimum version', value: 'Android 7.0 or later' },
+      { label: 'App languages', value: 'Portuguese (Brazil and Portugal), English and Spanish' },
+      { label: 'Price', value: 'Free, with no in-app purchases' },
+      { label: 'Ads', value: 'A banner and a full-screen ad when you finalize a purchase, only if you accept them the first time you open the app. You can change your choice in Settings.' },
+      { label: 'Internet', value: 'The main features do not need internet. Only the ads and the app update use the network.' },
+      { label: 'Permissions', value: 'Internet, network state and advertising ID. The app does not ask for access to location, camera, microphone, contacts or storage.' },
+    ],
+  },
   faqPreview: {
     title: 'Frequently asked questions',
     seeAll: 'See all questions',
@@ -315,6 +336,10 @@ const en: Dictionary = {
       compat: {
         question: 'Which devices are supported?',
         answer: 'Lista da Casa is an Android app and works on devices running Android 7.0 or later.',
+      },
+      internet: {
+        question: 'Does the app need internet?',
+        answer: 'The main features do not need internet: building the list, checking items and viewing history and charts all work without a connection, because your data stays on the device. Internet is used by the ads, if you accept them, and by app updates.',
       },
       version: {
         question: 'How do I see the installed version?',
@@ -489,6 +514,8 @@ const en: Dictionary = {
     badgeAlt: 'Get it on Google Play',
     trademark: 'Google Play and the Google Play logo are trademarks of Google LLC.',
     rights: '© 2026 Leankar.dev',
+    madeWith: 'Made with {heart} and Flutter',
+    heartLabel: 'love',
   },
 };
 

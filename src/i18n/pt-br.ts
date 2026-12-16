@@ -270,6 +270,27 @@ const ptBr = {
       },
     ],
   },
+  about: {
+    title: 'Sobre o app',
+    paragraphs: [
+      'Lista de papel se perde, bloco de notas não foi feito para compras e alguns apps de mercado são pesados ou pedem uma conta. O Lista da Casa nasceu para ser simples: abrir o app, montar a lista e ir às compras.',
+      'As categorias são o centro do app. Cada item tem uma das 20 categorias, com ícone e cor, e é por elas que os gráficos mostram para onde vai o seu dinheiro.',
+      'O app foi feito com Flutter. Suas listas ficam em um banco SQLite no próprio aparelho, acessado com Drift.',
+    ],
+    techLabel: 'Tecnologias',
+  },
+  requirements: {
+    title: 'Requisitos e compatibilidade',
+    rows: [
+      { label: 'Plataforma', value: 'Android' },
+      { label: 'Versão mínima', value: 'Android 7.0 ou superior' },
+      { label: 'Idiomas do app', value: 'Português (Brasil e Portugal), inglês e espanhol' },
+      { label: 'Preço', value: 'Gratuito, sem compras dentro do app' },
+      { label: 'Anúncios', value: 'Um banner e um anúncio de tela cheia ao finalizar uma compra, só se você aceitar na primeira abertura. Você pode mudar a escolha em Configurações.' },
+      { label: 'Internet', value: 'As funções principais não precisam de internet. Só os anúncios e a atualização do app usam a rede.' },
+      { label: 'Permissões', value: 'Internet, estado da rede e ID de publicidade. O app não pede acesso a localização, câmera, microfone, contatos nem armazenamento.' },
+    ],
+  },
   faqPreview: {
     title: 'Perguntas frequentes',
     seeAll: 'Ver todas as perguntas',
@@ -317,6 +338,10 @@ const ptBr = {
       compat: {
         question: 'Quais aparelhos são compatíveis?',
         answer: 'O Lista da Casa é um app para Android e funciona em aparelhos com Android 7.0 ou superior.',
+      },
+      internet: {
+        question: 'O app precisa de internet?',
+        answer: 'As funções principais não precisam de internet: montar a lista, marcar itens e ver o histórico e os gráficos funcionam sem conexão, porque os dados ficam no aparelho. A internet é usada pelos anúncios, se você os aceitar, e pela atualização do app.',
       },
       version: {
         question: 'Como vejo a versão instalada?',
@@ -491,6 +516,8 @@ const ptBr = {
     badgeAlt: 'Disponível no Google Play',
     trademark: 'Google Play e o logotipo do Google Play são marcas da Google LLC.',
     rights: '© 2026 Leankar.dev',
+    madeWith: 'Feito com {heart} e Flutter',
+    heartLabel: 'amor',
   },
 };
 

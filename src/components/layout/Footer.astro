@@ -16,6 +16,7 @@ interface Props {
 const { locale, page } = Astro.props;
 const t = getDictionary(locale);
 const privacyIsExternal = !site.privacyApproved;
+const [madeWithStart, madeWithEnd] = t.footer.madeWith.split('{heart}');
 
 const links = [
   { label: t.nav.home, href: localizedPath(locale, 'home') },
@@ -81,8 +82,11 @@ const links = [
   </div>
 
   <div class="border-t border-border-decor">
-    <div class="container-page flex flex-col gap-1 py-6 text-sm text-text-soft md:flex-row md:justify-between">
+    <div class="container-page flex flex-col gap-1 py-6 text-sm text-text-soft md:flex-row md:flex-wrap md:justify-between md:gap-x-8">
       <p>{t.footer.trademark}</p>
+      <p>
+        {madeWithStart}<span aria-hidden="true">♥</span><span class="sr-only">{t.footer.heartLabel}</span>{madeWithEnd}
+      </p>
       <p>{t.footer.rights}</p>
     </div>
   </div>

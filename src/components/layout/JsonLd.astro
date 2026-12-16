@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import { screens } from '@/assets/screens';
 import type { Locale } from '@/i18n/config';
 import type { Page } from '@/i18n/utils';
 import { serializeJsonLd, structuredData } from '@/lib/seo';
@@ -9,7 +11,16 @@ interface Props {
 }
 
 const { locale, page } = Astro.props;
-const data = structuredData(locale, page, Astro.site!);
+const screenshots =
+  page === 'home'
+    ? await Promise.all(
+        screens.map(async (screen) => {
+          const image = await getImage({ src: screen, width: 720, format: 'webp', quality: 80 });
+          return new URL(image.src, Astro.site!).href;
+        }),
+      )
+    : [];
+const data = structuredData(locale, page, Astro.site!, screenshots);
 ---
 
 {data && <script type="application/ld+json" set:html={serializeJsonLd(data)} />}

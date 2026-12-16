@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { locales } from '../../src/i18n/config';
+import { site } from '../../src/config/site';
 import { getDictionary, localizedPath, type Page as SitePage } from '../../src/i18n/utils';
 import { ogImagePath, ogImageSize } from '../../src/lib/seo';
 
@@ -81,6 +82,11 @@ for (const locale of locales) {
     expect(app.url).toBe(`${origin}${localizedPath(locale, 'home')}`);
     expect(app.image).toBe(`${origin}/icons/icon-512.png`);
     expect(home['@graph'][1].thumbnailUrl).toBe(`${origin}/video/lista-da-casa-poster.jpg`);
+    const t = getDictionary(locale);
+    expect(app.softwareRequirements).toBe(t.common.android);
+    expect(app.installUrl).toBe(site.playStoreUrl);
+    expect(app.featureList).toHaveLength(t.features.items.length);
+    expect(app.screenshot.map((shot: { caption: string }) => shot.caption)).toEqual(t.gallery.items.map((item) => item.alt));
 
     const [faq] = await blocks('faq');
     expect(faq['@type']).toBe('FAQPage');
@@ -90,6 +96,21 @@ for (const locale of locales) {
     expect(await blocks('support')).toEqual([]);
   });
 }
+
+test('as capturas dos dados estruturados existem, são WebP e usam o endereço do site', async ({ page, request }) => {
+  await page.goto('/');
+  const [home] = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? '')));
+  const shots: { contentUrl: string }[] = home['@graph'][0].screenshot;
+  expect(shots).toHaveLength(8);
+  for (const shot of shots) {
+    expect(shot.contentUrl.startsWith(origin)).toBe(true);
+    const response = await request.get(shot.contentUrl.replace(origin, ''));
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('image/webp');
+  }
+});
 
 test('a página 404 não tem metadados de compartilhamento nem dados estruturados', async ({ page }) => {
   await page.goto('/pagina-que-nao-existe/');
@@ -101,7 +122,7 @@ test('a página 404 não tem metadados de compartilhamento nem dados estruturado
 const offsetFromHeader = (page: Page, target: string) =>
   page.locator(`section#${target}`).evaluate((node) => Math.abs(Math.round(node.getBoundingClientRect().top) - 88));
 
-for (const target of ['demo', 'features', 'privacy', 'gallery', 'video', 'faq', 'download']) {
+for (const target of ['demo', 'features', 'privacy', 'gallery', 'video', 'about', 'requirements', 'faq', 'download']) {
   test(`a âncora #${target} para a seção logo abaixo do cabeçalho e fica ali`, async ({ page }) => {
     await page.goto(`/#${target}`);
     await expect.poll(() => offsetFromHeader(page, target)).toBeLessThanOrEqual(1);

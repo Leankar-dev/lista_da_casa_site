@@ -1,10 +1,12 @@
 ---
+import About from '@/components/sections/About.astro';
 import DownloadCTA from '@/components/sections/DownloadCTA.astro';
 import FaqPreview from '@/components/sections/FaqPreview.astro';
 import FeatureShowcase from '@/components/sections/FeatureShowcase.astro';
 import Hero from '@/components/sections/Hero.astro';
 import InteractiveDemo from '@/components/sections/InteractiveDemo.astro';
 import PrivacyBand from '@/components/sections/PrivacyBand.astro';
+import Requirements from '@/components/sections/Requirements.astro';
 import ScreenshotGallery from '@/components/sections/ScreenshotGallery.astro';
 import VideoSection from '@/components/sections/VideoSection.astro';
 import type { Locale } from '@/i18n/config';
@@ -24,6 +26,8 @@ const t = getDictionary(locale);
   <PrivacyBand locale={locale} />
   <ScreenshotGallery locale={locale} />
   <VideoSection locale={locale} />
+  <About locale={locale} />
+  <Requirements locale={locale} />
   <FaqPreview locale={locale} />
   <DownloadCTA locale={locale} />
 </BaseLayout>

@@ -1,0 +1,31 @@
+---
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const technologies = ['Flutter', 'SQLite', 'Drift'];
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section id="about" aria-labelledby="about-title" class="section-deferred section-spacing">
+  <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
+    <div>
+      <h2 id="about-title" class="text-h2">{t.about.title}</h2>
+      <ul aria-label={t.about.techLabel} class="mt-6 flex flex-wrap gap-2">
+        {
+          technologies.map((technology) => (
+            <li class="rounded-full border border-border-decor bg-surface px-3 py-1 text-sm font-semibold">{technology}</li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="flex max-w-[68ch] flex-col gap-4 text-lead">
+      {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</section>

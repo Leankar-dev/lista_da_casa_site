@@ -7,7 +7,8 @@ import { ogImagePath, ogImageSize, serializeJsonLd, structuredData, type JsonLd 
 import { forbidden } from '../forbidden';
 
 const origin = 'https://exemplo.test';
-const unverifiable = /aggregateRating|ratingValue|ratingCount|review|interactionStatistic|userInteractionCount|numDownloads/i;
+const unverifiable =
+  /"(aggregateRating|ratingValue|ratingCount|review|interactionStatistic|userInteractionCount|numDownloads)"\s*:/i;
 
 const graph = (locale: (typeof locales)[number]) =>
   (structuredData(locale, 'home', origin) as { '@graph': JsonLd[] })['@graph'];
@@ -22,8 +23,31 @@ describe('dados estruturados da página inicial', () => {
       expect(app.operatingSystem).toBe('Android');
       expect(app.description).toBe(t.meta.homeDescription);
       expect(app.downloadUrl).toBe(site.playStoreUrl);
+      expect(app.installUrl).toBe(site.playStoreUrl);
+      expect(app.softwareRequirements).toBe(t.common.android);
+      expect(app.softwareRequirements).toContain('7.0');
+      expect(app.featureList).toEqual(t.features.items.map((item) => `${item.title}. ${item.text}`));
       expect(app.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: currencies[locale].code });
       expect(JSON.stringify(graph(locale))).not.toMatch(unverifiable);
+    });
+
+    it(`${locale}: uma captura por tela da galeria, com o endereço recebido e o texto alternativo do idioma`, () => {
+      const urls = t.gallery.items.map((_, index) => `${origin}/_astro/tela-${index}.webp`);
+      const data = structuredData(locale, 'home', origin, urls) as { '@graph': JsonLd[] };
+      const app = data['@graph'].find((node) => node['@type'] === 'MobileApplication')!;
+      expect(app.screenshot).toEqual(
+        t.gallery.items.map((item, index) => ({
+          '@type': 'ImageObject',
+          contentUrl: urls[index],
+          name: item.title,
+          caption: item.alt,
+        })),
+      );
+    });
+
+    it(`${locale}: sem endereços de capturas, a lista de capturas fica vazia`, () => {
+      const app = graph(locale).find((node) => node['@type'] === 'MobileApplication')!;
+      expect(app.screenshot).toEqual([]);
     });
 
     it(`${locale}: vídeo com capa, arquivo, data, duração e transcrição que existe na página`, () => {

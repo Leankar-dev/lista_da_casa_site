@@ -4,7 +4,7 @@ import { site } from '../../src/config/site';
 import { getDictionary, localizedPath } from '../../src/i18n/utils';
 import { forbidden } from '../forbidden';
 
-const sectionIds = ['demo', 'features', 'privacy', 'gallery', 'video', 'faq', 'download'];
+const sectionIds = ['demo', 'features', 'privacy', 'gallery', 'video', 'about', 'requirements', 'faq', 'download'];
 
 const overflows = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
 
@@ -27,6 +27,30 @@ for (const locale of locales) {
       await expect(page.locator('#features article')).toHaveCount(6);
       await expect(page.locator('#gallery figure')).toHaveCount(8);
       await expect(page.locator('#faq details')).toHaveCount(3);
+      await expect(page.locator('#about h2')).toHaveText(t.about.title);
+      await expect(page.locator('#requirements h2')).toHaveText(t.requirements.title);
+    });
+
+    test('mostra o sobre o app com a história, as tecnologias e o rodapé com Flutter', async ({ page }) => {
+      await page.goto(localizedPath(locale, 'home'));
+      const about = page.locator('#about');
+      for (const paragraph of t.about.paragraphs) await expect(about).toContainText(paragraph);
+      await expect(about.getByRole('list', { name: t.about.techLabel }).getByRole('listitem')).toHaveText(['Flutter', 'SQLite', 'Drift']);
+      const madeWith = page.locator('footer p', { hasText: t.footer.heartLabel });
+      await expect(madeWith).toHaveCount(1);
+      await expect(madeWith).toContainText('Flutter');
+      await expect(madeWith.locator('[aria-hidden="true"]')).toHaveText('♥');
+    });
+
+    test('mostra os requisitos em uma lista de definições com a política publicada', async ({ page }) => {
+      await page.goto(localizedPath(locale, 'home'));
+      const section = page.locator('#requirements');
+      await expect(section.locator('dt')).toHaveText(t.requirements.rows.map((row) => row.label));
+      await expect(section.locator('dd')).toHaveText(t.requirements.rows.map((row) => row.value));
+      await expect(section.locator('dd').nth(1)).toContainText('Android 7.0');
+      const policy = section.getByRole('link', { name: new RegExp(t.privacy.fullPolicy) });
+      await expect(policy).toHaveAttribute('href', site.currentPrivacyUrl);
+      await expect(policy).toHaveAttribute('target', '_blank');
     });
 
     test('o aviso do idioma do app só aparece onde o app não existe', async ({ page }) => {

@@ -1,5 +1,5 @@
 export const faqCategories = [
-  { id: 'install', questions: ['where', 'compat', 'version', 'update'] },
+  { id: 'install', questions: ['where', 'compat', 'internet', 'version', 'update'] },
   { id: 'lists', questions: ['multiple', 'add', 'check', 'totals', 'finalize', 'pending', 'cancel', 'limits'] },
   { id: 'history', questions: ['previous', 'edit', 'delete', 'charts', 'monthly'] },
   { id: 'markets', questions: ['register', 'required', 'duplicate'] },

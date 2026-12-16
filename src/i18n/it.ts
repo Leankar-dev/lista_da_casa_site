@@ -272,6 +272,27 @@ const it: Dictionary = {
       },
     ],
   },
+  about: {
+    title: "Informazioni sull'app",
+    paragraphs: [
+      "Le liste su carta si perdono, il blocco note non è fatto per la spesa e alcune app per la spesa sono pesanti o chiedono un account. Lista da Casa è nata per essere semplice: aprire l'app, creare la lista e andare a fare la spesa.",
+      "Le categorie sono il cuore dell'app. Ogni articolo ha una delle 20 categorie, con icona e colore, e i grafici le usano per mostrare dove vanno i tuoi soldi.",
+      "L'app è realizzata con Flutter. Le tue liste sono salvate in un database SQLite sul dispositivo stesso, a cui si accede con Drift.",
+    ],
+    techLabel: 'Tecnologie',
+  },
+  requirements: {
+    title: 'Requisiti e compatibilità',
+    rows: [
+      { label: 'Piattaforma', value: 'Android' },
+      { label: 'Versione minima', value: 'Android 7.0 o superiore' },
+      { label: "Lingue dell'app", value: 'Portoghese (Brasile e Portogallo), inglese e spagnolo' },
+      { label: 'Prezzo', value: "Gratuita, senza acquisti all'interno dell'app" },
+      { label: 'Annunci', value: 'Un banner e un annuncio a schermo intero quando concludi un acquisto, solo se li accetti alla prima apertura. Puoi cambiare la scelta in Impostazioni.' },
+      { label: 'Internet', value: "Le funzioni principali non richiedono internet. Solo gli annunci e l'aggiornamento dell'app usano la rete." },
+      { label: 'Autorizzazioni', value: "Internet, stato della rete e ID pubblicitario. L'app non chiede l'accesso a posizione, fotocamera, microfono, contatti o archiviazione." },
+    ],
+  },
   faqPreview: {
     title: 'Domande frequenti',
     seeAll: 'Vedi tutte le domande',
@@ -319,6 +340,10 @@ const it: Dictionary = {
       compat: {
         question: 'Quali dispositivi sono compatibili?',
         answer: "Lista da Casa è un'app per Android e funziona sui dispositivi con Android 7.0 o superiore.",
+      },
+      internet: {
+        question: "L'app ha bisogno di internet?",
+        answer: "Le funzioni principali non richiedono internet: creare la lista, spuntare gli articoli e vedere cronologia e grafici funziona senza connessione, perché i dati restano sul dispositivo. Internet serve per gli annunci, se li accetti, e per l'aggiornamento dell'app.",
       },
       version: {
         question: 'Come vedo la versione installata?',
@@ -493,6 +518,8 @@ const it: Dictionary = {
     badgeAlt: 'Disponibile su Google Play',
     trademark: 'Google Play e il logo di Google Play sono marchi di Google LLC.',
     rights: '© 2026 Leankar.dev',
+    madeWith: 'Fatto con {heart} e Flutter',
+    heartLabel: 'amore',
   },
 };
 
