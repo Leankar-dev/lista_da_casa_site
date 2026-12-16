@@ -193,6 +193,7 @@ const ptBr = {
   },
   video: {
     title: 'Veja o app em uso',
+    description: 'Demonstração em vídeo do Lista da Casa: montar a lista, marcar o que comprou, finalizar a compra e acompanhar os gastos por mês e por categoria.',
     caption: 'Vídeo de 1 min 9 s. Sem narração.',
     languageNote: 'O texto na tela está em português do Brasil.',
     unsupported: 'Seu navegador não consegue reproduzir este vídeo.',

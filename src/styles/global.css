@@ -46,7 +46,7 @@
 @layer base {
   html {
     scroll-padding-top: 5.5rem;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
@@ -118,6 +118,11 @@
   @media (min-width: 64rem) {
     font-size: 1.25rem;
   }
+}
+
+@utility section-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 48rem;
 }
 
 @utility section-spacing {

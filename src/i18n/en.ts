@@ -191,6 +191,7 @@ const en: Dictionary = {
   },
   video: {
     title: 'See the app in action',
+    description: 'Video demo of Lista da Casa: build the list, check off what you bought, finish the purchase and follow your spending by month and by category.',
     caption: '1 min 9 s video. No narration.',
     languageNote: 'On-screen text is in Brazilian Portuguese.',
     unsupported: 'Your browser cannot play this video.',

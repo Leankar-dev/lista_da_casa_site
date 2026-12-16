@@ -5,6 +5,7 @@ import poppinsBold from '@fontsource/poppins/files/poppins-latin-700-normal.woff
 import '@/styles/global.css';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
+import JsonLd from '@/components/layout/JsonLd.astro';
 import LanguageHead from '@/components/layout/LanguageHead.astro';
 import ThemeStyles from '@/components/layout/ThemeStyles.astro';
 import { site } from '@/config/site';
@@ -34,6 +35,7 @@ const t = getDictionary(locale);
     <title>{title}</title>
     {noindex && <meta name="robots" content="noindex" />}
     {description && !noindex && <LanguageHead locale={locale} page={page} title={title} description={description} />}
+    {description && !noindex && <JsonLd locale={locale} page={page} />}
     <meta
       name="theme-color"
       content={themes.light.bg}

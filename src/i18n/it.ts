@@ -195,6 +195,7 @@ const it: Dictionary = {
   },
   video: {
     title: "Guarda l'app in uso",
+    description: 'Dimostrazione video di Lista da Casa: creare la lista, spuntare ciò che hai comprato, concludere la spesa e seguire le spese per mese e per categoria.',
     caption: 'Video di 1 min 9 s. Senza narrazione.',
     languageNote: 'Il testo sullo schermo è in portoghese brasiliano.',
     unsupported: 'Il tuo browser non riesce a riprodurre questo video.',

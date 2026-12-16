@@ -15,7 +15,7 @@ const { locale } = Astro.props;
 const t = getDictionary(locale);
 ---
 
-<section id="faq" aria-labelledby="faq-title" class="section-spacing">
+<section id="faq" aria-labelledby="faq-title" class="section-deferred section-spacing">
   <div class="container-page">
     <SectionHeader id="faq-title" title={t.faqPreview.title} />
     <div class="mt-10 flex max-w-3xl flex-col gap-3">

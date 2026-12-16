@@ -1,0 +1,15 @@
+---
+import type { Locale } from '@/i18n/config';
+import type { Page } from '@/i18n/utils';
+import { serializeJsonLd, structuredData } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+}
+
+const { locale, page } = Astro.props;
+const data = structuredData(locale, page, Astro.site!);
+---
+
+{data && <script type="application/ld+json" set:html={serializeJsonLd(data)} />}

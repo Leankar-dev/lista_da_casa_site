@@ -13,7 +13,7 @@ const { locale } = Astro.props;
 const t = getDictionary(locale);
 ---
 
-<section id="gallery" aria-labelledby="gallery-title" class="section-spacing">
+<section id="gallery" aria-labelledby="gallery-title" class="section-deferred section-spacing">
   <div class="container-page">
     <SectionHeader id="gallery-title" title={t.gallery.title} intro={t.gallery.intro} />
     {locale !== 'pt-br' && <p class="mt-3 font-semibold">{t.gallery.languageNote}</p>}
