@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { defaultLocale, localeMeta, locales } from '../../src/i18n/config';
-import { localizedPath } from '../../src/i18n/utils';
+import { getDictionary, localizedPath } from '../../src/i18n/utils';
 
 const origin = 'http://localhost:4321';
 
@@ -9,7 +9,7 @@ for (const locale of locales) {
     const response = await page.goto(localizedPath(locale, 'home'));
     expect(response?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', localeMeta[locale].lang);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lista da Casa');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(getDictionary(locale).hero.title);
   });
 }
 

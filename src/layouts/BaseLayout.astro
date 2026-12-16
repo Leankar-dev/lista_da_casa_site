@@ -16,9 +16,11 @@ interface Props {
   locale: Locale;
   page?: Page;
   title?: string;
+  minimal?: boolean;
+  noindex?: boolean;
 }
 
-const { locale, page = 'home', title = site.name } = Astro.props;
+const { locale, page = 'home', title = site.name, minimal = false, noindex = false } = Astro.props;
 const t = getDictionary(locale);
 ---
 
@@ -28,6 +30,7 @@ const t = getDictionary(locale);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta
       name="theme-color"
       content={themes.light.bg}
@@ -48,16 +51,26 @@ const t = getDictionary(locale);
     <link rel="preload" as="font" type="font/woff2" href={poppinsBold} crossorigin />
   </head>
   <body class="flex min-h-dvh flex-col">
-    <a
-      href="#content"
-      class="sr-only z-30 rounded-md bg-primary px-4 py-3 font-semibold text-on-primary focus:not-sr-only focus:fixed focus:left-2 focus:top-2"
-    >
-      {t.a11y.skipToContent}
-    </a>
-    <Header locale={locale} page={page} />
-    <main id="content" tabindex="-1" class="flex-1 outline-none">
-      <slot />
-    </main>
-    <Footer locale={locale} page={page} />
+    {
+      minimal ? (
+        <main id="content" class="flex-1">
+          <slot />
+        </main>
+      ) : (
+        <>
+          <a
+            href="#content"
+            class="sr-only z-30 rounded-md bg-primary px-4 py-3 font-semibold text-on-primary focus:not-sr-only focus:fixed focus:left-2 focus:top-2"
+          >
+            {t.a11y.skipToContent}
+          </a>
+          <Header locale={locale} page={page} />
+          <main id="content" tabindex="-1" class="flex-1 outline-none">
+            <slot />
+          </main>
+          <Footer locale={locale} page={page} />
+        </>
+      )
+    }
   </body>
 </html>

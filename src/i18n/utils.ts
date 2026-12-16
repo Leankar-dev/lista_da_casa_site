@@ -41,7 +41,10 @@ export function privacyHref(locale: Locale): string {
   return site.privacyApproved ? localizedPath(locale, 'privacy') : site.currentPrivacyUrl;
 }
 
+export function withEnglishNote(locale: Locale, text: string): string {
+  return locale === 'en' ? text : `${text} ${getDictionary(locale).common.inEnglish}`;
+}
+
 export function privacyLabel(locale: Locale): string {
-  const { footer, common } = getDictionary(locale);
-  return locale === 'en' ? footer.privacy : `${footer.privacy} ${common.inEnglish}`;
+  return withEnglishNote(locale, getDictionary(locale).footer.privacy);
 }

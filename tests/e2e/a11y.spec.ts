@@ -31,3 +31,21 @@ for (const scheme of schemes) {
     await context.close();
   });
 }
+
+for (const scheme of schemes) {
+  test(`axe sem violações na demonstração com erros, marcada e no resumo, tema ${scheme}`, async ({ browser }) => {
+    const context = await browser.newContext({ colorScheme: scheme, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.locator('#demo form button[type="submit"]').click();
+    expect(await violations(page)).toEqual([]);
+    await page.getByRole('checkbox', { name: 'Detergente' }).check();
+    expect(await violations(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Finalizar Compra' }).click();
+    expect(await violations(page)).toEqual([]);
+    await page.locator('#video summary').click();
+    await page.locator('#faq details').nth(2).locator('summary').click();
+    expect(await violations(page)).toEqual([]);
+    await context.close();
+  });
+}

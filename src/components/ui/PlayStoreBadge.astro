@@ -11,12 +11,13 @@ import { getDictionary } from '@/i18n/utils';
 interface Props {
   locale: Locale;
   height?: number;
+  responsive?: boolean;
 }
 
 const badges = { 'pt-br': ptBr, 'pt-pt': ptPt, en, es, it };
 const aspectRatio = 238.96 / 70.87;
 
-const { locale, height = 56 } = Astro.props;
+const { locale, height = 56, responsive = false } = Astro.props;
 const t = getDictionary(locale);
 const width = Math.round(height * aspectRatio);
 ---
@@ -33,7 +34,8 @@ const width = Math.round(height * aspectRatio);
     alt={t.footer.badgeAlt}
     width={width}
     height={height}
-    style={`height:${height}px;width:${width}px`}
+    class={responsive ? 'h-[56px] w-auto lg:h-[64px]' : undefined}
+    style={responsive ? undefined : `height:${height}px;width:${width}px`}
   />
   <span class="sr-only">({t.a11y.opensInNewTab})</span>
 </a>

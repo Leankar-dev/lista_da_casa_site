@@ -26,7 +26,7 @@ const links = [
 ---
 
 <footer class="border-t border-border-decor bg-sunken">
-  <div class="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
+  <div class="container-page grid grid-cols-1 gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
     <div class="flex flex-col items-start gap-3">
       <a href={localizedPath(locale, 'home')} class="flex min-h-11 items-center gap-2 rounded-md" aria-label={t.a11y.appHome}>
         <Image src={appLogo} alt="" width={80} height={80} format="webp" class="size-10 rounded-sm" />
@@ -73,7 +73,7 @@ const links = [
       <PlayStoreBadge locale={locale} height={48} />
       <p>
         <span class="text-text-soft">{t.footer.contact}: </span>
-        <a href={`mailto:${site.supportEmail}`} class="inline-flex min-h-11 items-center underline underline-offset-4">
+        <a href={`mailto:${site.supportEmail}`} class="inline-flex min-h-11 items-center underline underline-offset-4 [overflow-wrap:anywhere]">
           {site.supportEmail}
         </a>
       </p>

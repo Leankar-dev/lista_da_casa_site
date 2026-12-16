@@ -1,0 +1,48 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import PolicyLink from '@/components/ui/PolicyLink.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, localizedPath } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const answersWithPolicyLink = [1, 2];
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section id="faq" aria-labelledby="faq-title" class="section-spacing">
+  <div class="container-page">
+    <SectionHeader id="faq-title" title={t.faqPreview.title} />
+    <div class="mt-10 flex max-w-3xl flex-col gap-3">
+      {
+        t.faqPreview.items.map((item, index) => (
+          <details class="group rounded-lg border border-border bg-surface">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-2 font-semibold [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <Icon name="chevron" class="size-5 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div class="border-t border-border-decor px-4 pb-4 pt-3">
+              <p class="max-w-[68ch]">{item.answer}</p>
+              {answersWithPolicyLink.includes(index) && (
+                <div class="mt-3">
+                  <PolicyLink locale={locale} />
+                </div>
+              )}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+    <a
+      href={localizedPath(locale, 'faq')}
+      class="mt-6 inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
+    >
+      {t.faqPreview.seeAll}
+    </a>
+  </div>
+</section>

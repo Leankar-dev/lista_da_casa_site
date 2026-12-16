@@ -1,5 +1,5 @@
 ---
-type IconName = 'menu' | 'close' | 'sun' | 'moon' | 'auto' | 'download' | 'external' | 'chevron';
+type IconName = 'menu' | 'close' | 'sun' | 'moon' | 'auto' | 'download' | 'external' | 'chevron' | 'check' | 'alert';
 
 interface Props {
   name: IconName;
@@ -42,4 +42,13 @@ const { name, class: className = 'size-5' } = Astro.props;
   {name === 'download' && <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />}
   {name === 'external' && <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />}
   {name === 'chevron' && <path d="M6 9l6 6 6-6" />}
+  {name === 'check' && <path d="M5 12l5 5 9-10" />}
+  {
+    name === 'alert' && (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v6M12 16.5v.5" />
+      </>
+    )
+  }
 </svg>

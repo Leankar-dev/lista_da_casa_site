@@ -1,0 +1,194 @@
+---
+import Field from '@/components/ui/Field.astro';
+import Icon from '@/components/ui/Icon.astro';
+import PhoneFrame from '@/components/ui/PhoneFrame.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import { screens } from '@/assets/screens';
+import { categoryEmojis, categoryIds, categoryNames, sampleItems, suggestions } from '@/demo/catalog';
+import { currencies } from '@/config/site';
+import { currencySymbol, formatMoney, pricePlaceholder } from '@/i18n/format';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+import { categoryVariable } from '@/styles/tokens';
+
+interface Props {
+  locale: Locale;
+}
+
+const control =
+  'min-h-11 w-full rounded-md border border-border bg-bg px-3 text-text placeholder:text-text-soft aria-[invalid=true]:border-2 aria-[invalid=true]:border-error';
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const d = t.demo;
+const collator = new Intl.Collator(currencies[locale].numberLocale);
+
+const categories = Object.fromEntries(
+  categoryIds.map((id) => [
+    id,
+    { emoji: categoryEmojis[id], name: categoryNames[locale][id], variable: categoryVariable(id) },
+  ]),
+);
+const sortedCategoryIds = [...categoryIds].sort((a, b) => collator.compare(categoryNames[locale][a], categoryNames[locale][b]));
+const sortedSuggestions = [...suggestions[locale]].sort(collator.compare);
+
+const config = JSON.stringify({ locale, texts: d, categories, sample: sampleItems[locale] }).replaceAll('<', '\\u003c');
+---
+
+<section id="demo" aria-labelledby="demo-title" class="section-spacing">
+  <div class="container-page">
+    <SectionHeader id="demo-title" title={d.title} intro={d.intro} />
+
+    <div class="mt-10">
+      <figure data-demo-fallback class="mx-auto flex max-w-sm flex-col items-center gap-4 js:hidden">
+        <PhoneFrame image={screens[0]} alt={t.gallery.items[0].alt} sizes="256px" class="w-64" />
+        <figcaption class="text-center text-sm text-text-soft">{d.noScript}</figcaption>
+      </figure>
+
+      <div data-demo role="region" aria-label={d.regionLabel} class="hidden js:block">
+        <script type="application/json" data-demo-config set:html={config} />
+
+        <div class="rounded-lg border border-border-decor bg-surface p-4 shadow-card md:p-6">
+          <p class="rounded-md border border-border-decor bg-sunken px-3 py-1.5 text-sm font-semibold">{d.badge}</p>
+          <p class="sr-only" role="status" data-live></p>
+
+          <div data-board class="mt-5 flex flex-col gap-6">
+            <section aria-label={d.summaryLabel} class="rounded-md bg-sunken p-4">
+              <dl class="grid grid-cols-2 gap-4">
+                <div>
+                  <dt class="text-sm text-text-soft">{d.totalEstimated}</dt>
+                  <dd class="font-heading text-xl font-semibold text-primary" data-estimated></dd>
+                </div>
+                <div class="text-right">
+                  <dt class="text-sm text-text-soft">{d.totalSpent}</dt>
+                  <dd class="font-heading text-xl font-semibold text-primary" data-spent></dd>
+                </div>
+              </dl>
+              <div class="mt-3 flex items-center gap-3">
+                <p class="text-sm text-text-soft" data-progress-text></p>
+                <div
+                  role="progressbar"
+                  aria-label={d.progressLabel}
+                  aria-valuemin="0"
+                  aria-valuemax="1"
+                  aria-valuenow="0"
+                  class="h-2.5 flex-1 overflow-hidden rounded-full bg-track"
+                  data-progress
+                >
+                  <div class="h-full rounded-full bg-primary transition-[width] duration-250" style="width:0%" data-progress-bar></div>
+                </div>
+              </div>
+              <button type="button" class="btn-primary mt-4 w-full" data-finalize hidden>{d.finalize}</button>
+            </section>
+
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-8">
+              <form data-form novalidate class="flex flex-col gap-4 rounded-md border border-border-decor p-4">
+                <h3 class="text-h3">{d.addHeading}</h3>
+
+                <div>
+                  <label for="demo-suggestion" class="mb-1 block text-sm font-semibold">{d.suggestion}</label>
+                  <select id="demo-suggestion" class={control} data-suggestion>
+                    <option value="">{d.suggestionPlaceholder}</option>
+                    {sortedSuggestions.map((name) => <option value={name}>{name}</option>)}
+                  </select>
+                </div>
+
+                <Field id="demo-name" name="name" label={d.name}>
+                  <input id="demo-name" type="text" maxlength="100" autocomplete="off" class={control} data-field="name" />
+                </Field>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <Field id="demo-quantity" name="quantity" label={d.quantity}>
+                    <input id="demo-quantity" type="text" inputmode="numeric" maxlength="4" autocomplete="off" value="1" class={control} data-field="quantity" />
+                  </Field>
+                  <Field id="demo-price" name="price" label={d.price}>
+                    <div class="flex min-h-11 items-center rounded-md border border-border bg-bg px-3 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-focus has-[[aria-invalid=true]]:border-2 has-[[aria-invalid=true]]:border-error">
+                      <span class="pr-2 font-semibold text-text-soft" aria-hidden="true">{currencySymbol(locale)}</span>
+                      <input
+                        id="demo-price"
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder={pricePlaceholder(locale)}
+                        class="min-w-0 flex-1 bg-transparent py-2 text-text outline-none placeholder:text-text-soft"
+                        data-field="price"
+                      />
+                    </div>
+                  </Field>
+                </div>
+
+                <p class="text-sm text-text-soft">
+                  {d.itemTotal}: <strong class="text-text" data-item-total>{formatMoney(locale, 0)}</strong>
+                </p>
+
+                <div>
+                  <label for="demo-category" class="mb-1 block text-sm font-semibold">{d.category}</label>
+                  <select id="demo-category" class={control} data-field="category">
+                    {sortedCategoryIds.map((id) => (
+                      <option value={id} selected={id === 'other'}>{`${categoryEmojis[id]} ${categoryNames[locale][id]}`}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <button type="submit" class="btn-primary">{d.add}</button>
+              </form>
+
+              <div>
+                <h3 class="text-h3">{d.listHeading}</h3>
+                <p class="mt-3 text-text-soft" data-empty hidden>{d.empty}</p>
+                <ul class="mt-3 flex flex-col gap-3" data-items></ul>
+              </div>
+            </div>
+          </div>
+
+          <section data-summary hidden tabindex="-1" aria-labelledby="demo-summary-title" class="mt-5 rounded-md bg-sunken p-4 outline-none md:p-6">
+            <h3 id="demo-summary-title" class="text-h3">{d.summaryHeading}</h3>
+            <p class="mt-3 text-lead">
+              {d.summarySpent}: <strong data-summary-spent></strong> · <span data-summary-count></span>
+            </p>
+            <h4 class="mt-5 font-semibold">{d.byCategory}</h4>
+            <ul class="mt-2 flex max-w-xl flex-col gap-2" data-shares></ul>
+            <label class="mt-5 flex min-h-11 cursor-pointer items-center gap-1" data-carry-wrapper hidden>
+              <input type="checkbox" class="check" checked data-carry />
+              <span>{d.carry}</span>
+            </label>
+            <button type="button" class="btn-primary mt-5" data-new-list>{d.newList}</button>
+          </section>
+        </div>
+
+        <template data-item-template>
+          <li class="group flex flex-wrap items-center gap-x-1 gap-y-1 rounded-md border border-border-decor bg-bg p-2 pr-3">
+            <input type="checkbox" class="check" data-check />
+            <span class="grid size-10 shrink-0 place-items-center rounded-md bg-[color-mix(in_srgb,var(--cat)_15%,var(--color-surface))] text-xl" aria-hidden="true" data-emoji></span>
+            <div class="ml-2 min-w-32 flex-1">
+              <label class="block cursor-pointer break-words font-semibold group-has-checked:text-text-soft group-has-checked:line-through" data-name></label>
+              <p class="text-sm text-text-soft" data-meta></p>
+            </div>
+            <div class="ml-auto flex items-center gap-1">
+              <span class="font-semibold" data-total></span>
+              <button type="button" class="inline-flex size-11 items-center justify-center rounded-md text-error hover:bg-sunken" data-remove>
+                <Icon name="close" />
+              </button>
+            </div>
+          </li>
+        </template>
+
+        <template data-share-template>
+          <li class="flex items-center gap-3">
+            <span class="grid size-10 shrink-0 place-items-center rounded-md bg-[color-mix(in_srgb,var(--cat)_15%,var(--color-surface))] text-xl" aria-hidden="true" data-emoji></span>
+            <span class="flex-1 font-semibold" data-share-name></span>
+            <span data-share-amount></span>
+            <span class="w-12 text-right text-text-soft" data-share-percent></span>
+          </li>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountDemo } from '@/demo/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-demo]');
+  if (root) mountDemo(root);
+</script>

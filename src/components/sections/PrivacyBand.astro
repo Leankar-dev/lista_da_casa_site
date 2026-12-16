@@ -1,0 +1,43 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, privacyHref, withEnglishNote } from '@/i18n/utils';
+import { site } from '@/config/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const external = !site.privacyApproved;
+---
+
+<section id="privacy" aria-labelledby="privacy-title" class="section-spacing bg-sunken">
+  <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
+    <div>
+      <h2 id="privacy-title" class="text-h2">{t.privacy.title}</h2>
+      <a
+        href={privacyHref(locale)}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener' : undefined}
+        hreflang={external ? 'en' : undefined}
+        class="btn-secondary mt-6"
+      >
+        {withEnglishNote(locale, t.privacy.fullPolicy)}
+        {external && <Icon name="external" />}
+        {external && <span class="sr-only">({t.a11y.opensInNewTab})</span>}
+      </a>
+    </div>
+    <ul class="flex flex-col gap-4">
+      {
+        t.privacy.points.map((point) => (
+          <li class="flex items-start gap-3 text-lead">
+            <Icon name="check" class="mt-1.5 size-5 shrink-0 text-secondary" />
+            <span>{point}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

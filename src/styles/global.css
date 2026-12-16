@@ -54,6 +54,7 @@
     color: var(--color-text);
     font-family: var(--font-sans);
     line-height: 1.6;
+    overflow-wrap: break-word;
   }
 
   h1,
@@ -84,5 +85,117 @@
       animation-duration: 0ms !important;
       transition-duration: 0ms !important;
     }
+  }
+}
+
+@utility text-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@utility text-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@utility text-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+@utility text-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+
+  @media (min-width: 64rem) {
+    font-size: 1.25rem;
+  }
+}
+
+@utility section-spacing {
+  padding-block: 4rem;
+
+  @media (min-width: 64rem) {
+    padding-block: 6rem;
+  }
+}
+
+@utility btn-primary {
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 font-semibold text-on-primary;
+
+  &:hover {
+    @apply bg-primary-hover;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@utility btn-secondary {
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-border bg-transparent px-5 font-semibold text-text;
+
+  &:hover {
+    @apply bg-surface;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@utility check {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  margin: 0;
+
+  &::before,
+  &::after {
+    content: '';
+    grid-area: 1 / 1;
+  }
+
+  &::before {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border: 2px solid var(--color-border);
+    border-radius: 0.4rem;
+    background-color: var(--color-bg);
+  }
+
+  &::after {
+    inline-size: 0.4rem;
+    block-size: 0.8rem;
+    border: solid var(--color-on-primary);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg) scale(0);
+  }
+
+  &:checked::before {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  &:checked::after {
+    transform: translateY(-1px) rotate(45deg) scale(1);
   }
 }

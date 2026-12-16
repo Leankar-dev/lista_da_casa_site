@@ -26,3 +26,5 @@ export const astroLocales = locales.map((locale) => ({
 export const sitemapLocales = Object.fromEntries(
   locales.map((locale) => [locale, localeMeta[locale].lang]),
 );
+
+export const appLocales: readonly Locale[] = ['pt-br', 'pt-pt', 'en', 'es'];

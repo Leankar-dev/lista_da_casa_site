@@ -64,6 +64,8 @@ export const categoryColors = {
   other: '#78909C',
 } as const;
 
+export const categoryVariable = (name: string): string => `--cat-${kebab(name)}`;
+
 export type ThemeName = keyof typeof themes;
 export type TokenName = keyof (typeof themes)['light'];
 

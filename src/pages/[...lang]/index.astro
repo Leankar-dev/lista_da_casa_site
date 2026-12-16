@@ -1,17 +1,29 @@
 ---
-import { site } from '@/config/site';
-import { localeMeta, type Locale } from '@/i18n/config';
-import { getLocalePaths } from '@/i18n/utils';
+import DownloadCTA from '@/components/sections/DownloadCTA.astro';
+import FaqPreview from '@/components/sections/FaqPreview.astro';
+import FeatureShowcase from '@/components/sections/FeatureShowcase.astro';
+import Hero from '@/components/sections/Hero.astro';
+import InteractiveDemo from '@/components/sections/InteractiveDemo.astro';
+import PrivacyBand from '@/components/sections/PrivacyBand.astro';
+import ScreenshotGallery from '@/components/sections/ScreenshotGallery.astro';
+import VideoSection from '@/components/sections/VideoSection.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, getLocalePaths } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 export const getStaticPaths = getLocalePaths;
 
 const { locale } = Astro.props as { locale: Locale };
+const t = getDictionary(locale);
 ---
 
-<BaseLayout locale={locale}>
-  <div class="container-page py-16">
-    <h1 class="text-4xl font-bold">{site.name}</h1>
-    <p class="mt-2 text-text-soft">{localeMeta[locale].label}</p>
-  </div>
+<BaseLayout locale={locale} title={t.meta.homeTitle}>
+  <Hero locale={locale} />
+  <InteractiveDemo locale={locale} />
+  <FeatureShowcase locale={locale} />
+  <PrivacyBand locale={locale} />
+  <ScreenshotGallery locale={locale} />
+  <VideoSection locale={locale} />
+  <FaqPreview locale={locale} />
+  <DownloadCTA locale={locale} />
 </BaseLayout>

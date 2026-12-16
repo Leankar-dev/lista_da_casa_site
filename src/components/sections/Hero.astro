@@ -1,0 +1,50 @@
+---
+import PhoneFrame from '@/components/ui/PhoneFrame.astro';
+import PlayStoreBadge from '@/components/ui/PlayStoreBadge.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { screens } from '@/assets/screens';
+import { appLocales, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const chips = [t.common.free, t.common.android, t.common.noSignup];
+---
+
+<section aria-labelledby="hero-title" class="pb-16 pt-8 lg:pb-24 lg:pt-16">
+  <div class="container-page grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+    <div>
+      <ul aria-label={t.common.chipsLabel} class="flex flex-wrap gap-2">
+        {
+          chips.map((chip) => (
+            <li class="rounded-full border border-border-decor bg-surface px-3 py-1 text-sm font-semibold">{chip}</li>
+          ))
+        }
+      </ul>
+      <h1 id="hero-title" class="mt-5 text-display">{t.hero.title}</h1>
+      <p class="mt-5 max-w-[56ch] text-lead text-text-soft">{t.hero.subtitle}</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
+        <PlayStoreBadge locale={locale} responsive />
+        <a href="#demo" class="btn-secondary">
+          {t.hero.demoCta}
+          <Icon name="chevron" />
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-text-soft">{t.common.platformNote}</p>
+      {!appLocales.includes(locale) && <p class="mt-2 max-w-[56ch] text-sm font-semibold">{t.common.appLanguages}</p>}
+    </div>
+    <div class="flex justify-center lg:justify-end">
+      <PhoneFrame
+        image={screens[0]}
+        alt={t.gallery.items[0].alt}
+        sizes="(min-width: 768px) 320px, 256px"
+        priority
+        class="w-64 md:w-80"
+      />
+    </div>
+  </div>
+</section>
