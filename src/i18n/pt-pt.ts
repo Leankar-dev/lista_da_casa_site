@@ -513,6 +513,7 @@ const ptPt: Dictionary = {
   },
   footer: {
     privacy: 'Política de privacidade',
+    sitePrivacy: 'Privacidade deste site',
     byDeveloper: 'by Leankar.dev',
     contact: 'Contacto',
     badgeAlt: 'Obter no Google Play',

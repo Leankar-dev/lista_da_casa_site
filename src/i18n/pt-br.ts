@@ -511,6 +511,7 @@ const ptBr = {
   },
   footer: {
     privacy: 'Política de privacidade',
+    sitePrivacy: 'Privacidade deste site',
     byDeveloper: 'by Leankar.dev',
     contact: 'Contato',
     badgeAlt: 'Disponível no Google Play',

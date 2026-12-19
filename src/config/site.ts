@@ -13,6 +13,10 @@ export const site = {
   playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.leankar.listadacasa',
   currentPrivacyUrl: 'https://leankar-dev.github.io/lista_da_casa_las_privacy_policy/',
   privacyApproved: false,
+  analytics: {
+    measurementId: 'G-8V438JPJTN',
+    hostname: 'listadacasa.leankar.dev',
+  },
   video: {
     src: '/video/lista-da-casa.mp4',
     poster: '/video/lista-da-casa-poster.jpg',

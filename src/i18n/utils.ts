@@ -41,8 +41,17 @@ export function privacyHref(locale: Locale): string {
   return site.privacyApproved ? localizedPath(locale, 'privacy') : site.currentPrivacyUrl;
 }
 
+export function sitePrivacyUrl(locale: Locale): string {
+  return new URL('privacy.html', mainSiteUrl(locale)).href;
+}
+
 export function withEnglishNote(locale: Locale, text: string): string {
   return locale === 'en' ? text : `${text} ${getDictionary(locale).common.inEnglish}`;
+}
+
+export function sitePrivacyLabel(locale: Locale): string {
+  const label = getDictionary(locale).footer.sitePrivacy;
+  return mainSitePaths[locale] === mainSitePaths.en ? withEnglishNote(locale, label) : label;
 }
 
 export function privacyLabel(locale: Locale): string {

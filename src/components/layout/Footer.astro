@@ -5,7 +5,7 @@ import Icon from '@/components/ui/Icon.astro';
 import PlayStoreBadge from '@/components/ui/PlayStoreBadge.astro';
 import { site } from '@/config/site';
 import type { Locale } from '@/i18n/config';
-import { getDictionary, localizedPath, mainSiteUrl, privacyHref, privacyLabel, type Page } from '@/i18n/utils';
+import { getDictionary, localizedPath, mainSiteUrl, privacyHref, privacyLabel, sitePrivacyLabel, sitePrivacyUrl, type Page } from '@/i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
@@ -60,6 +60,11 @@ const links = [
             {privacyLabel(locale)}
             {privacyIsExternal && <Icon name="external" class="ml-1 inline size-4 align-[-2px]" />}
             {privacyIsExternal && <span class="sr-only">({t.a11y.opensInNewTab})</span>}
+          </a>
+        </li>
+        <li>
+          <a href={sitePrivacyUrl(locale)} class="block py-2.5 leading-snug underline-offset-4 hover:underline">
+            {sitePrivacyLabel(locale)}
           </a>
         </li>
       </ul>

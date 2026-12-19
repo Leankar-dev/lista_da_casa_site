@@ -509,6 +509,7 @@ const en: Dictionary = {
   },
   footer: {
     privacy: 'Privacy Policy',
+    sitePrivacy: 'Website privacy',
     byDeveloper: 'by Leankar.dev',
     contact: 'Contact',
     badgeAlt: 'Get it on Google Play',

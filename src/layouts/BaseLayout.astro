@@ -11,6 +11,7 @@ import ThemeStyles from '@/components/layout/ThemeStyles.astro';
 import { site } from '@/config/site';
 import { localeMeta, type Locale } from '@/i18n/config';
 import { getDictionary, type Page } from '@/i18n/utils';
+import { analyticsScript } from '@/lib/analytics';
 import { themeInitScript } from '@/lib/theme';
 import { themes } from '@/styles/tokens';
 
@@ -53,6 +54,7 @@ const t = getDictionary(locale);
     <link rel="manifest" href="/site.webmanifest" />
     <ThemeStyles />
     <script is:inline set:html={themeInitScript}></script>
+    <script is:inline set:html={analyticsScript(site.analytics)}></script>
     <link rel="preload" as="font" type="font/woff2" href={poppinsBold} crossorigin />
   </head>
   <body class="flex min-h-dvh flex-col">

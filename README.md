@@ -16,7 +16,7 @@ O site é estático e tem:
 ## Tecnologias
 
 - [Astro 7](https://astro.build/) com saída estática
-- TypeScript, sem framework de interface, backend, banco de dados ou analytics
+- TypeScript, sem framework de interface, backend, banco de dados; Google Analytics 4 só no domínio publicado
 - Tailwind CSS 4
 - Vitest (lógica) e Playwright com axe (navegador e acessibilidade)
 
